@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация в LoveQuest</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a0033, #330066);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .register-box {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #ff69b4;
+            text-align: center;
+            width: 300px;
+        }
+        h2 { color: #ff69b4; margin-bottom: 20px; }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff1493;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #ff69b4; }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>Регистрация</h2>
+        <form>
+            <input type="text" placeholder="Ваше Имя" required>
+            <input type="email" placeholder="Ваш Email" required>
+            <input type="password" placeholder="Придумайте пароль" required>
+            <button type="submit">Создать аккаунт</button>
+        </form>
+        <p style="font-size: 12px; margin-top: 15px; color: #aaa;">Уже есть аккаунт? <a href="login.html" style="color: #ff69b4;">Войти</a></p>
+    </div>
+
+</body>
+</html>
