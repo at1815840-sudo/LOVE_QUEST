@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveQuest — Найди свою половинку играя</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: linear-gradient(135deg, #1a0033, #330066, #1a0033); color: #fff; min-height: 100vh; }
+
+  /* HEADER */
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px;
+    background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(255,105,180,0.3); }
+  .logo { font-size: 28px; font-weight: bold; background: linear-gradient(90deg,#ff69b4,#ff1493,#ff69b4);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  nav a { color: #ddd; text-decoration: none; margin: 0 15px; transition: .3s; }
+  nav a:hover { color: #ff69b4; }
+
+  /* HERO */
+  .hero { text-align: center; padding: 80px 20px 40px; }
+  .hero h1 { font-size: 48px; margin-bottom: 15px;
+    background: linear-gradient(90deg,#ff69b4,#ffb6c1,#ff69b4); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; animation: glow 3s infinite; }
+  @keyframes glow { 50% { filter: brightness(1.4); } }
+  .hero p { font-size: 18px; color: #ccc; max-width: 600px; margin: 0 auto 30px; }
+
+  /* GAME SECTION */
+  .game-section { max-width: 700px; margin: 40px auto; padding: 30px;
+    background: rgba(255,255,255,0.07); border-radius: 20px; border: 1px solid rgba(255,105,180,0.4);
+    box-shadow: 0 0 40px rgba(255,105,180,0.3); }
+  .game-section h2 { text-align: center; margin-bottom: 10px; color: #ffb6c1; }
+  .game-section .sub { text-align: center; color: #aaa; margin-bottom: 25px; font-size: 14px; }
+
+  .card-container { display: flex; flex-direction: column; align-items: center; }
+  .card { width: 300px; height: 380px; border-radius: 20px; overflow: hidden; position: relative;
+    background-size: cover; background-position: center; transition: transform .3s, box-shadow .3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6); cursor: pointer; }
+  .card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 40px rgba(255,105,180,0.5); }
+  .card-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85)); }
+  .card-info h3 { font-size: 24px; }
+  .card-info p { font-size: 14px; color: #ddd; }
+
+  .buttons { display: flex; gap: 30px; margin-top: 25px; }
+  .btn-round { width: 70px; height: 70px; border-radius: 50%; border: none; cursor: pointer;
+    font-size: 30px; transition: .2s; display: flex; align-items: center; justify-content: center; }
+  .btn-skip { background: #333; color: #ff4444; }
+  .btn-skip:hover { background: #ff4444; color: #fff; transform: scale(1.1); }
+  .btn-like { background: linear-gradient(135deg,#ff69b4,#ff1493); color: #fff;
+    box-shadow: 0 0 20px rgba(255,20,147,0.7); }
+  .btn-like:hover { transform: scale(1.1); box-shadow: 0 0 35px rgba(255,20,147,1); }
+
+  .stats { display: flex; justify-content: space-around; margin-top: 25px; font-size: 14px; color: #aaa; }
+  .stats b { color: #ff69b4; font-size: 18px; display: block; text-align: center; }
+
+  .match-message { text-align: center; font-size: 22px; margin-top: 15px; color: #ff69b4;
+    min-height: 30px; font-weight: bold; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { transform: scale(1.05); } }
+
+  /* PRICING */
+  .pricing { padding: 60px 20px; text-align: center; }
+  .pricing h2 { font-size: 36px; margin-bottom: 10px; color: #ffb6c1; }
+  .pricing > p { color: #aaa; margin-bottom: 40px; }
+  .plans { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+  .plan { background: rgba(255,255,255,0.06); border-radius: 20px; padding: 35px 25px; width: 300px;
+    border: 1px solid rgba(255,255,255,0.15); transition: .3s; position: relative; }
+  .plan:hover { transform: translateY(-8px); border-color: #ff69b4; }
+  .plan.featured { border: 2px solid #ff69b4; box-shadow: 0 0 40px rgba(255,105,180,0.5); }
+  .plan .badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(90deg,#ff69b4,#ff1493); padding: 5px 15px; border-radius: 20px;
+    font-size: 12px; font-weight: bold; }
+  .plan h3 { font-size: 22px; margin-bottom: 10px; }
+  .plan .price { font-size: 38px; font-weight: bold; color: #ff69b4; margin: 15px 0; }
+  .plan .price span { font-size: 14px; color: #888; }
+  .plan ul { list-style: none; text-align: left; margin: 20px 0; }
+  .plan ul li { padding: 8px 0; color: #ccc; font-size: 15px; }
+  .plan ul li::before { content: '✓ '; color: #ff69b4; font-weight: bold; }
+  .plan ul li.no { color: #666; text-decoration: line-through; }
+  .plan ul li.no::before { content: '✗ '; color: #444; }
+  .plan button { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 16px;
+    font-weight: bold; cursor: pointer; transition: .3s; background: #333; color: #fff; }
+  .plan.featured button { background: linear-gradient(90deg,#ff69b4,#ff1493); }
+  .plan button:hover { filter: brightness(1.2); transform: scale(1.03); }
+
+  /* FEATURES */
+  .features { padding: 60px 20px; max-width: 1100px; margin: 0 auto; text-align: center; }
+  .features h2 { font-size: 36px; margin-bottom: 40px; color: #ffb6c1; }
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+  .feat { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 16px;
+    border: 1px solid rgba(255,105,180,0.2); transition: .3s; }
+  .feat:hover { transform: translateY(-5px); border-color: #ff69b4; }
+  .feat .icon { font-size: 40px; margin-bottom: 15px; }
+  .feat h4 { margin-bottom: 8px; color: #ffb6c1; }
+  .feat p { font-size: 14px; color: #aaa; }
+
+  footer { text-align: center; padding: 40px 20px; color: #666; border-top: 1px solid rgba(255,255,255,0.1); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .card { width: 260px; height: 340px; }
+    header { padding: 15px 20px; }
+    nav a { margin: 0 8px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💘 LoveQuest</div>
+  <nav>
+    <a href="#game">Игра</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#features">Возможности</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Найди свою половинку играя</h1>
+  <p>Свайпай, играй мини-игру и получай совпадения. Бесплатно — навсегда, или открой все секреты с Premium 💎</p>
+</section>
+
+<!-- МИНИ-ИГРА -->
+<section class="game-section" id="game">
+  <h2>🎮 Мини-игра «Свайп-квест»</h2>
+  <p class="sub">Отгадай, какая анкета понравится тебе взаимно — набери 3 совпадения и получи бонус!</p>
+
+  <div class="card-container">
+    <div class="card" id="card">
+      <div class="card-info">
+        <h3 id="cardName">Загрузка...</h3>
+        <p id="cardBio"></p>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-round btn-skip" onclick="skip()">✖</button>
+      <button class="btn-round btn-like" onclick="like()">❤</button>
+    </div>
+
+    <div class="stats">
+      <div><b id="likesCount">0</b>Лайки</div>
+      <div><b id="matchesCount">0</b>Совпадения</div>
+      <div><b id="scoreCount">0</b>Очки</div>
+    </div>
+
+    <div class="match-message" id="matchMsg"></div>
+  </div>
+</section>
+
+<!-- ТАРИФЫ -->
+<section class="pricing" id="pricing">
+  <h2>Выбери свой тариф</h2>
+  <p>Начни бесплатно — прокачайся, когда захочешь большего</p>
+
+  <div class="plans">
+    <div class="plan">
+      <h3>🌸 Free</h3>
+      <div class="price">0₽ <span>/ навсегда</span></div>
+      <ul>
+        <li>10 лайков в день</li>
+        <li>Мини-игра «Свайп-квест»</li>
+        <li>Базовые фильтры</li>
+        <li class="no">Кто лайкнул тебя</li>
+        <li class="no">Бусты и VIP-значки</li>
+      </ul>
+      <button onclick="choosePlan('Free')">Начать бесплатно</button>
+    </div>
+
+    <div class="plan featured">
+      <div class="badge">🔥 Популярный</div>
+      <h3>💎 Premium</h3>
+      <div class="price">499₽ <span>/ месяц</span></div>
+      <ul>
+        <li>Безлимитные лайки</li>
+        <li>Мини-игра + бонус-раунды</li>
+        <li>Видно, кто тебя лайкнул</li>
+        <li>5 супер-лайков в день</li>
+        <li>Расширенные фильтры</li>
+        <li class="no">Приоритет в ленте</li>
+      </ul>
+      <button onclick="choosePlan('Premium')">Попробовать Premium</button>
+    </div>
+
+    <div class="plan">
+      <h3>👑 Super</h3>
+      <div class="price">999₽ <span>/ месяц</span></div>
+      <ul>
+        <li>Всё из Premium</li>
+        <li>Приоритет в ленте (топ-1%)</li>
+        <li>Эксклюзивная игра «Love Quiz»</li>
+        <li>VIP-значок и анимация профиля</li>
+        <li>Невидимый режим</li>
+        <li>Личный менеджер знакомств</li>
+      </ul>
+      <button onclick="choosePlan('Super')">Стать Super</button>
+    </div>
+  </div>
+</section>
+
+<!-- ВОЗМОЖНОСТИ -->
+<section class="features" id="features">
+  <h2>Почему LoveQuest?</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="icon">🎮</div><h4>Играй и знакомься</h4><p>Свайп-квест делает поиск пары азартным и весёлым</p></div>
+    <div class="feat"><div class="icon">🤖</div><h4>Умный подбор</h4><p>Алгоритм учитывает твои лайки и подбирает идеальные анкеты</p></div>
+    <div class="feat"><div class="icon">🔒</div><h4>Безопасность</h4><p>Все анкеты проходят модерацию, а данные защищены</p></div>
+    <div class="feat"><div class="icon">🎁</div><h4>Бонусы за игру</h4><p>Набирай очки в мини-игре и обменивай на супер-лайки</p></div>
+  </div>
+</section>
+
+<footer>
+  💘 LoveQuest © 2025 — Найди любовь, играя
+</footer>
+
+<script>
+  // Данные анкет
+  const profiles = [
+    { name: "Анна, 24", bio: "Люблю кофе, горы и мемы 🏔️☕", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600", matchChance: 0.7 },
+    { name: "Мария, 27", bio: "Фотограф. Ищу того, кто покажет мир 🌍", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600", matchChance: 0.4 },
+    { name: "Ольга, 23", bio: "Танцую сальсу и обожаю котов 🐱💃", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600", matchChance: 0.6 },
+    { name: "Кристина, 26", bio: "Готовлю торты и покоряю вершины 🍰⛰️", img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600", matchChance: 0.5 },
+    { name: "Дарья, 22", bio: "Играю на гитаре, читаю фэнтези 🎸📚", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600", matchChance: 0.8 },
+  ];
+
+  let current = 0, likes = 0, matches = 0, score = 0, lastMatch = false;
+
+  function renderCard() {
+    const p = profiles[current];
+    const card = document.getElementById('card');
+    card.style.backgroundImage = `url('${p.img}')`;
+    document.getElementById('cardName').textContent = p.name;
+    document.getElementById('cardBio').textContent = p.bio;
+  }
+
+  function nextCard() {
+    current = (current + 1) % profiles.length;
+    renderCard();
+  }
+
+  function like() {
+    likes++;
+    document.getElementById('likesCount').textContent = likes;
+    const p = profiles[current];
+    const msg = document.getElementById('matchMsg');
+
+    if (Math.random() < p.matchChance) {
+      matches++;
+      score += 10;
+      document.getElementById('matchesCount').textContent = matches;
+      document.getElementById('scoreCount').textContent = score;
+      msg.textContent = `💘 Совпадение с ${p.name}! +10 очков`;
+      msg.style.color = '#ff69b4';
+      animateCard('like');
+    } else {
+      msg.textContent = "Пока без взаимности... пробуй ещё!";
+      msg.style.color = '#aaa';
+      animateCard('skip');
+    }
+    setTimeout(nextCard, 500);
+  }
+
+  function skip() {
+    document.getElementById('matchMsg').textContent = "Пропущено 👋";
+    document.getElementById('matchMsg').style.color = '#aaa';
+    animateCard('skip');
+    setTimeout(nextCard, 400);
+  }
+
+  function animateCard(type) {
+    const card = document.getElementById('card');
+    card.style.transform = type === 'like'
+      ? 'translateX(120px) rotate(15deg)'
+      : 'translateX(-120px) rotate(-15deg)';
+    card.style.opacity = '0.6';
+    setTimeout(() => {
+      card.style.transform = '';
+      card.style.opacity = '1';
+    }, 450);
+  }
+
+  function choosePlan(plan) {
+    alert(`🎉 Ты выбрал тариф: ${plan}\n\nЭто демо-сайт. В реальности здесь была бы оплата/регистрация.\nПриятных знакомств! 💕`);
+  }
+
+  renderCard();
+</script>
+</body>
+</html>
