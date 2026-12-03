@@ -50,10 +50,10 @@
 
     <div class="register-box">
         <h2>Регистрация</h2>
-        <form>
-            <input type="text" placeholder="Ваше Имя" required>
-            <input type="email" placeholder="Ваш Email" required>
-            <input type="password" placeholder="Придумайте пароль" required>
+        <form action="register.php" method="POST">
+            <input type="text" name="name" placeholder="Ваше Имя" required>
+            <input type="email" name="email" placeholder="Ваш Email" required>
+            <input type="password" name="password" placeholder="Придумайте пароль" required>
             <button type="submit">Создать аккаунт</button>
         </form>
         <p style="font-size: 12px; margin-top: 15px; color: #aaa;">Уже есть аккаунт? <a href="login.html" style="color: #ff69b4;">Войти</a></p>
